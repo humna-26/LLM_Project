@@ -1,0 +1,353 @@
+track,comparison,seeds,slice,value,n,mean_gain,ci_low,ci_high,small_n,scores
+en,RA greedy − A2 greedy,seed 13,intent,describe features,230,0.0008958168651746701,-0.0038326793649922195,0.005969369430904808,False,official
+en,RA greedy − A2 greedy,seed 13,intent,event or activity,124,-0.00014523056245618982,-0.005833347081657375,0.005410258556085247,False,official
+en,RA greedy − A2 greedy,seed 13,intent,identify entity,80,0.0061289712786674585,-0.002261922471225253,0.014633532408624887,False,official
+en,RA greedy − A2 greedy,seed 13,intent,other,51,0.004608326098498176,-0.008824897396798235,0.01899910355899848,False,official
+en,RA greedy − A2 greedy,seed 13,intent,purpose or inference,104,0.00490218572891676,-0.0008391351797259706,0.010816391915656058,False,official
+en,RA greedy − A2 greedy,seed 13,intent,significance or meaning,225,0.0036944278081258134,-0.0013083934254116485,0.008621609992451132,False,official
+en,RA greedy − A2 greedy,seed 13,intent,type or kind,186,-0.0016816825635971539,-0.007179827034793871,0.003963313091506244,False,official
+en,RA greedy − A2 greedy,seed 13,compound_q,False,608,0.0021945871412754094,-0.0009687384884608376,0.005282920848970352,False,official
+en,RA greedy − A2 greedy,seed 13,compound_q,True,392,0.0015493450420243414,-0.0017884692291215958,0.005032671539455043,False,official
+en,RA greedy − A2 greedy,seed 13,category,"Culture, Arts & Entertainment",189,-0.0004883436929611932,-0.005664663229669843,0.004662963771630846,False,official
+en,RA greedy − A2 greedy,seed 13,category,Food & Cooking,91,-0.007010229996272495,-0.01405151199835997,-0.00013925295609694223,False,official
+en,RA greedy − A2 greedy,seed 13,category,"Geography, Buildings & Landmarks",72,0.004790610737270785,-0.004879523586067875,0.01406593146837421,False,official
+en,RA greedy − A2 greedy,seed 13,category,"History, Geography & National Identity",102,0.006320352647818772,-0.0012671972168426908,0.01441221736809787,False,official
+en,RA greedy − A2 greedy,seed 13,category,"Objects, Materials & Clothing",65,0.002319385455204897,-0.005180895030498497,0.010216918404285728,False,official
+en,RA greedy − A2 greedy,seed 13,category,"People, Society & Education",160,0.00240481235086918,-0.0026194704417139285,0.0077070544846355865,False,official
+en,RA greedy − A2 greedy,seed 13,category,Religion & Spirituality,133,0.006860254402447468,0.00021976184352000318,0.013699483905071605,False,official
+en,RA greedy − A2 greedy,seed 13,category,Sports & Recreation,85,0.005714592512916121,-0.002979034658740546,0.015152066227267776,False,official
+en,RA greedy − A2 greedy,seed 13,category,Vehicles & Transportation,103,-0.002440815990410959,-0.00903513516905239,0.004182890072030932,False,official
+en,RA greedy − A2 greedy,seed 13,retrieval_sim,<0.5,93,0.003853251857142297,-0.0035832399482368152,0.011527269277521365,False,official
+en,RA greedy − A2 greedy,seed 13,retrieval_sim,0.5-0.7,398,0.0014047426494521737,-0.0022356304279224333,0.005063341389499122,False,official
+en,RA greedy − A2 greedy,seed 13,retrieval_sim,0.7-0.9,339,0.0005461225467445619,-0.003348799058645519,0.004583848437025137,False,official
+en,RA greedy − A2 greedy,seed 13,retrieval_sim,>=0.9,170,0.004935745281331679,-0.0006902154140612612,0.010719678866512629,False,official
+en,RA greedy − A2 greedy,seed avg,intent,describe features,230,0.0014414061670718014,-0.002862815852614412,0.0061244307868722585,False,official
+en,RA greedy − A2 greedy,seed avg,intent,event or activity,124,5.141653681314269e-05,-0.005248923014889473,0.005413461628780577,False,official
+en,RA greedy − A2 greedy,seed avg,intent,identify entity,80,0.008136144528786344,0.0003938996543487087,0.016301827126493057,False,official
+en,RA greedy − A2 greedy,seed avg,intent,other,51,0.0052962307057349495,-0.007089591815191156,0.018590641284690176,False,official
+en,RA greedy − A2 greedy,seed avg,intent,purpose or inference,104,0.004523889949688554,-0.0008654200448057487,0.01019392715146145,False,official
+en,RA greedy − A2 greedy,seed avg,intent,significance or meaning,225,0.0038893011764243772,-0.0005933147668838542,0.008301306826096989,False,official
+en,RA greedy − A2 greedy,seed avg,intent,type or kind,186,-0.001619052288780074,-0.006711340385846334,0.0035781183844185247,False,official
+en,RA greedy − A2 greedy,seed avg,compound_q,False,608,0.002437570410078034,-0.0005106037311059838,0.005340792780349915,False,official
+en,RA greedy − A2 greedy,seed avg,compound_q,True,392,0.002095125463544108,-0.0008558640611313605,0.005201264627936746,False,official
+en,RA greedy − A2 greedy,seed avg,category,"Culture, Arts & Entertainment",189,0.0016048849154611975,-0.003003998129666377,0.006166151042442894,False,official
+en,RA greedy − A2 greedy,seed avg,category,Food & Cooking,91,-0.004505076251187174,-0.01029006465996579,0.0010807905605424424,False,official
+en,RA greedy − A2 greedy,seed avg,category,"Geography, Buildings & Landmarks",72,0.0016251504421234224,-0.006763268876130924,0.009769049197159436,False,official
+en,RA greedy − A2 greedy,seed avg,category,"History, Geography & National Identity",102,0.0038162921768387908,-0.003560064416500484,0.01181435096595022,False,official
+en,RA greedy − A2 greedy,seed avg,category,"Objects, Materials & Clothing",65,0.0021157460334973515,-0.004691413381160834,0.009185814253794845,False,official
+en,RA greedy − A2 greedy,seed avg,category,"People, Society & Education",160,0.0032786899556716256,-0.0018406264080355573,0.008511747922748322,False,official
+en,RA greedy − A2 greedy,seed avg,category,Religion & Spirituality,133,0.005550001199382894,-0.00041109302587676277,0.011754433243047629,False,official
+en,RA greedy − A2 greedy,seed avg,category,Sports & Recreation,85,0.007740985412223675,-0.0004600795694425928,0.016683761939114226,False,official
+en,RA greedy − A2 greedy,seed avg,category,Vehicles & Transportation,103,-0.0015004830838792915,-0.008068782925412887,0.004951933682157759,False,official
+en,RA greedy − A2 greedy,seed avg,retrieval_sim,<0.5,93,0.003477059171191259,-0.003663495615605382,0.011168956628409762,False,official
+en,RA greedy − A2 greedy,seed avg,retrieval_sim,0.5-0.7,398,0.0012623950264961077,-0.0019330524257579215,0.004555384114609287,False,official
+en,RA greedy − A2 greedy,seed avg,retrieval_sim,0.7-0.9,339,0.0018227830631777503,-0.0019666705057098236,0.005601219595533561,False,official
+en,RA greedy − A2 greedy,seed avg,retrieval_sim,>=0.9,170,0.005056522406783761,-3.702618912154137e-05,0.010315683054573404,False,official
+en,RA beam-4 − A2 beam-4,seed 13,intent,describe features,230,-0.0012341875097026005,-0.005360200547653697,0.0029212525486946085,False,official
+en,RA beam-4 − A2 beam-4,seed 13,intent,event or activity,124,0.004425096896386914,-0.00047550667678156183,0.009515025418612261,False,official
+en,RA beam-4 − A2 beam-4,seed 13,intent,identify entity,80,-0.0018842495977878459,-0.007384628355503079,0.0034669470041990284,False,official
+en,RA beam-4 − A2 beam-4,seed 13,intent,other,51,-0.001547828608868171,-0.013981412614093115,0.009370787207986788,False,official
+en,RA beam-4 − A2 beam-4,seed 13,intent,purpose or inference,104,0.0063549767319972675,0.00031659929798199475,0.0125401723700074,False,official
+en,RA beam-4 − A2 beam-4,seed 13,intent,significance or meaning,225,0.002424527804056801,-0.0028946928050782948,0.007618571771515741,False,official
+en,RA beam-4 − A2 beam-4,seed 13,intent,type or kind,186,0.0018380431718723724,-0.00346792905881841,0.0073759522809777175,False,official
+en,RA beam-4 − A2 beam-4,seed 13,compound_q,False,608,0.00020664420567060682,-0.0025794414558300833,0.0030605492133058978,False,official
+en,RA beam-4 − A2 beam-4,seed 13,compound_q,True,392,0.003718985586750263,0.0005292879797670281,0.0071294067883674005,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,"Culture, Arts & Entertainment",189,0.00113281591859444,-0.003522962686561404,0.005679841623419803,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,Food & Cooking,91,0.0022513964673974976,-0.003945439644567257,0.008990415308501688,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,"Geography, Buildings & Landmarks",72,-0.0026659733719295773,-0.014002334409289871,0.008725920423037471,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,"History, Geography & National Identity",102,0.00487593108532475,-0.0018161690994805046,0.011719470076701209,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,"Objects, Materials & Clothing",65,0.001373280011690585,-0.0051588708620805,0.008228177519945005,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,"People, Society & Education",160,-0.0008893340826034553,-0.005868766354396937,0.004018368571996688,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,Religion & Spirituality,133,0.0004594559060003466,-0.00551404414096273,0.0066388502941095605,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,Sports & Recreation,85,0.008619515334858604,-0.0002707180731436928,0.01829936949645771,False,official
+en,RA beam-4 − A2 beam-4,seed 13,category,Vehicles & Transportation,103,0.0011492394706577984,-0.004269623901080139,0.006669919192790987,False,official
+en,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,<0.5,93,0.0011495742746578678,-0.00511596739612601,0.007482533733690929,False,official
+en,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.5-0.7,398,0.002964476993934592,-0.00041397400761968456,0.006444454867037093,False,official
+en,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.7-0.9,339,1.3962783644684321e-05,-0.003739629224338365,0.003940916720744782,False,official
+en,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,>=0.9,170,0.0017175081898184402,-0.0034966598538791437,0.006828479179564644,False,official
+en,RA beam-4 − A2 beam-4,seed avg,intent,describe features,230,-0.00023630010908928583,-0.004202474392410643,0.0038351236845272124,False,official
+en,RA beam-4 − A2 beam-4,seed avg,intent,event or activity,124,0.0014061796408827566,-0.003306470663156562,0.00614267032873886,False,official
+en,RA beam-4 − A2 beam-4,seed avg,intent,identify entity,80,0.0005730057756106188,-0.00516343888516226,0.0063214407861232925,False,official
+en,RA beam-4 − A2 beam-4,seed avg,intent,other,51,-0.0029034439255209554,-0.013374758954920792,0.006024511100030406,False,official
+en,RA beam-4 − A2 beam-4,seed avg,intent,purpose or inference,104,0.009367116750814971,0.0032043332902666854,0.01587726376377618,False,official
+en,RA beam-4 − A2 beam-4,seed avg,intent,significance or meaning,225,0.0016801823510063998,-0.002875273965023185,0.006200692212140117,False,official
+en,RA beam-4 − A2 beam-4,seed avg,intent,type or kind,186,0.001119704122611697,-0.003326679467086729,0.005894500270859746,False,official
+en,RA beam-4 − A2 beam-4,seed avg,compound_q,False,608,0.0002536965501413001,-0.002327647383667922,0.002928157640098217,False,official
+en,RA beam-4 − A2 beam-4,seed avg,compound_q,True,392,0.0036327058867532368,0.0008019697009807498,0.006703768154846972,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,"Culture, Arts & Entertainment",189,0.0006971744002488538,-0.0036678805737058178,0.004879983326640282,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,Food & Cooking,91,0.0029879788776020454,-0.002162945592578069,0.008241030994134074,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,"Geography, Buildings & Landmarks",72,-0.002421500506224446,-0.013021550893231664,0.008593942838962438,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,"History, Geography & National Identity",102,0.0058755574662700885,-0.00013093067929637135,0.012056030182082659,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,"Objects, Materials & Clothing",65,0.0009953541633410394,-0.0046160776492876815,0.007068646756502296,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,"People, Society & Education",160,-0.0006762334456046446,-0.00578469023418923,0.004180413046851745,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,Religion & Spirituality,133,-0.0002565864931073158,-0.0050038676400830035,0.004591990689884744,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,Sports & Recreation,85,0.007597282353569472,-0.0005902994555585643,0.01639569018985711,False,official
+en,RA beam-4 − A2 beam-4,seed avg,category,Vehicles & Transportation,103,0.0017620745600234414,-0.0035788279521040867,0.0076244908677335676,False,official
+en,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,<0.5,93,-0.0038130849493019925,-0.009715180419465553,0.002125081772445345,False,official
+en,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.5-0.7,398,0.0031650300001978254,0.0001581570710768436,0.00609346804157573,False,official
+en,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.7-0.9,339,0.0009041705197172056,-0.0026975510775632656,0.004630408539357084,False,official
+en,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,>=0.9,170,0.0021569962595023385,-0.002745327128499165,0.007083692013048655,False,official
+msa,RA greedy − A2 greedy,seed 13,intent,describe features,230,0.0016240861104882282,-0.003558913346218026,0.006808998759673988,False,official
+msa,RA greedy − A2 greedy,seed 13,intent,event or activity,124,0.00442097504292765,-0.003026616909811574,0.011793541944315354,False,official
+msa,RA greedy − A2 greedy,seed 13,intent,identify entity,80,0.003134305775165565,-0.008719917982816692,0.014421062115579855,False,official
+msa,RA greedy − A2 greedy,seed 13,intent,other,51,0.0072130292069678215,-0.005876477325663846,0.01978859559578053,False,official
+msa,RA greedy − A2 greedy,seed 13,intent,purpose or inference,104,0.004121443400016198,-0.0031147938938095015,0.011581011933202927,False,official
+msa,RA greedy − A2 greedy,seed 13,intent,significance or meaning,225,0.0067894673347473145,0.001687177909745111,0.011922931551933287,False,official
+msa,RA greedy − A2 greedy,seed 13,intent,type or kind,186,0.002301050770667292,-0.003954138550707088,0.008548218660777611,False,official
+msa,RA greedy − A2 greedy,seed 13,compound_q,False,608,0.0035307681874225012,0.00038883409855004997,0.006707952181367497,False,official
+msa,RA greedy − A2 greedy,seed 13,compound_q,True,392,0.0045354548765688535,0.0002739213559092308,0.008969002813861076,False,official
+msa,RA greedy − A2 greedy,seed 13,category,"Culture, Arts & Entertainment",189,0.00705471745243779,0.0013083815811172365,0.012796671278577634,False,official
+msa,RA greedy − A2 greedy,seed 13,category,Food & Cooking,91,-0.0025204190841087927,-0.011373188502185947,0.006535611440847207,False,official
+msa,RA greedy − A2 greedy,seed 13,category,"Geography, Buildings & Landmarks",72,0.002270684474044379,-0.009785738959908485,0.014314151927828792,False,official
+msa,RA greedy − A2 greedy,seed 13,category,"History, Geography & National Identity",102,0.0063565870126088475,-0.0022024015877761083,0.015240951758973739,False,official
+msa,RA greedy − A2 greedy,seed 13,category,"Objects, Materials & Clothing",65,0.0071223653279818035,-0.0013108501296776988,0.015939571605278893,False,official
+msa,RA greedy − A2 greedy,seed 13,category,"People, Society & Education",160,0.006809721514582634,0.0006782457418739803,0.012917436147108672,False,official
+msa,RA greedy − A2 greedy,seed 13,category,Religion & Spirituality,133,-0.002780135861016753,-0.009114088510212143,0.003699233724658646,False,official
+msa,RA greedy − A2 greedy,seed 13,category,Sports & Recreation,85,0.0070475851788240305,-0.0014803022321532803,0.01535384244778577,False,official
+msa,RA greedy − A2 greedy,seed 13,category,Vehicles & Transportation,103,0.0022035426306493094,-0.0066401558593638865,0.01099564177029341,False,official
+msa,RA greedy − A2 greedy,seed 13,retrieval_sim,<0.5,208,0.00025321772465339076,-0.0042581188850677925,0.004787755098480442,False,official
+msa,RA greedy − A2 greedy,seed 13,retrieval_sim,0.5-0.7,424,0.002348264292725977,-0.001573674401865815,0.006297000715473911,False,official
+msa,RA greedy − A2 greedy,seed 13,retrieval_sim,0.7-0.9,236,0.0069832455808833535,0.001179638498667945,0.012867042921104672,False,official
+msa,RA greedy − A2 greedy,seed 13,retrieval_sim,>=0.9,132,0.009304742921482433,0.001166876157124834,0.017510026715921636,False,official
+msa,RA greedy − A2 greedy,seed avg,intent,describe features,230,0.002624318824298144,-0.0017172214302463786,0.006933970038873565,False,official
+msa,RA greedy − A2 greedy,seed avg,intent,event or activity,124,0.0058174750176809235,-0.0007757094398301044,0.012516016949729251,False,official
+msa,RA greedy − A2 greedy,seed avg,intent,identify entity,80,0.0017304884890715368,-0.009669869213054573,0.012268556393682966,False,official
+msa,RA greedy − A2 greedy,seed avg,intent,other,51,0.005545737307056098,-0.0043337346584189215,0.01535687648198183,False,official
+msa,RA greedy − A2 greedy,seed avg,intent,purpose or inference,104,0.00492652620260532,-0.0016620792926121991,0.011833267658948892,False,official
+msa,RA greedy − A2 greedy,seed avg,intent,significance or meaning,225,0.005550721309803155,0.0008315507305993031,0.010334216084745199,False,official
+msa,RA greedy − A2 greedy,seed avg,intent,type or kind,186,0.002356458522085652,-0.0033920946327375212,0.008118087632788554,False,official
+msa,RA greedy − A2 greedy,seed avg,compound_q,False,608,0.0033127394945997976,0.00048096082663457953,0.006207827775199946,False,official
+msa,RA greedy − A2 greedy,seed avg,compound_q,True,392,0.004927700524832931,0.001103862269851225,0.008887339616511145,False,official
+msa,RA greedy − A2 greedy,seed avg,category,"Culture, Arts & Entertainment",189,0.006257148016066783,0.0010683853054383066,0.011387536071595698,False,official
+msa,RA greedy − A2 greedy,seed avg,category,Food & Cooking,91,-0.0024049871570461364,-0.01000625752594881,0.005396288944469708,False,official
+msa,RA greedy − A2 greedy,seed avg,category,"Geography, Buildings & Landmarks",72,0.003910368791332958,-0.007263477767507227,0.015201410892660982,False,official
+msa,RA greedy − A2 greedy,seed avg,category,"History, Geography & National Identity",102,0.005314994481653957,-0.002058548085829784,0.012857686397102146,False,official
+msa,RA greedy − A2 greedy,seed avg,category,"Objects, Materials & Clothing",65,0.006288557786207936,-0.0017498964071273806,0.014742820675556476,False,official
+msa,RA greedy − A2 greedy,seed avg,category,"People, Society & Education",160,0.003972566127777099,-0.0019178645902623746,0.010063488284746807,False,official
+msa,RA greedy − A2 greedy,seed avg,category,Religion & Spirituality,133,0.00037618015045510784,-0.005200587164489245,0.005883869502628065,False,official
+msa,RA greedy − A2 greedy,seed avg,category,Sports & Recreation,85,0.009510722347334324,0.0028631986414685046,0.01606991978252634,False,official
+msa,RA greedy − A2 greedy,seed avg,category,Vehicles & Transportation,103,0.002481270762323178,-0.005626714581617641,0.01041662733049455,False,official
+msa,RA greedy − A2 greedy,seed avg,retrieval_sim,<0.5,208,-0.0012440141768027546,-0.005485994834452865,0.0030354784085200415,False,official
+msa,RA greedy − A2 greedy,seed avg,retrieval_sim,0.5-0.7,424,0.002329916652268587,-0.0010767342042435608,0.005807836295205094,False,official
+msa,RA greedy − A2 greedy,seed avg,retrieval_sim,0.7-0.9,236,0.007243186403802563,0.0018817877996776067,0.012565896847406353,False,official
+msa,RA greedy − A2 greedy,seed avg,retrieval_sim,>=0.9,132,0.011418806934597524,0.004265681119880292,0.018601977264489797,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,intent,describe features,230,0.006129357348317687,0.00020554859353148612,0.012149914652109146,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,intent,event or activity,124,0.007682352777450314,0.0012018490702875183,0.014553181839085393,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,intent,identify entity,80,0.00025297105312347,-0.011858531162142754,0.011990830395370716,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,intent,other,51,0.007039398539300058,-0.003002798177447973,0.016980984076565384,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,intent,purpose or inference,104,0.005335063888476445,-0.002771665614384871,0.013386679770281672,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,intent,significance or meaning,225,0.008758812745412192,0.0031954575710826474,0.014501061922974056,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,intent,type or kind,186,0.004589265713127711,-0.001594767326949745,0.0109082549650182,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,compound_q,False,608,0.007516813709547645,0.003942155688510913,0.011061108347616696,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,compound_q,True,392,0.003955538631701956,-0.0002391093695650277,0.008214864762005756,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,"Culture, Arts & Entertainment",189,0.01211572355694241,0.0067035678044828784,0.017701730825913645,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,Food & Cooking,91,-0.002463104960682628,-0.012682133389043284,0.007907308965593895,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,"Geography, Buildings & Landmarks",72,0.0020548966195848284,-0.00817563597940736,0.012201369119187195,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,"History, Geography & National Identity",102,0.011046350002288818,0.0014008716479236006,0.02069919655720393,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,"Objects, Materials & Clothing",65,0.00573264635526217,-0.004861037433147431,0.01665645457231081,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,"People, Society & Education",160,0.005291698500514032,-0.001289549106732011,0.012033103713765734,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,Religion & Spirituality,133,0.009203017654275537,0.0019150393573861392,0.016317594465904663,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,Sports & Recreation,85,0.005173280659843892,-0.0017660935661372018,0.012091055161812723,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,category,Vehicles & Transportation,103,-0.000996500543020307,-0.010463196994031523,0.008262247136495633,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,<0.5,208,0.00437365099787712,-0.0007525281049311171,0.00941659929947211,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.5-0.7,424,0.006842533231906171,0.003083224215035169,0.010591893066775123,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.7-0.9,236,0.006123086153450659,-0.00012061981073880545,0.012476574206503764,False,official
+msa,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,>=0.9,132,0.006551454916144863,-0.003195651891556654,0.016476215049624432,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,intent,describe features,230,0.004956203008043592,-0.0005444255816763745,0.010688003323216365,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,intent,event or activity,124,0.006846069648701659,0.0008395627421397023,0.01314113341592332,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,intent,identify entity,80,-0.0013407963017622675,-0.01256223067641258,0.009938934985548252,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,intent,other,51,0.010504902577867693,0.0017982613417058199,0.019276355664714473,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,intent,purpose or inference,104,0.005322909316955472,-0.0023179282935766017,0.013041147561027458,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,intent,significance or meaning,225,0.009106018896456116,0.0039086330599255,0.014637021208250962,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,intent,type or kind,186,0.005387802491478592,-0.0003063637776614124,0.011055382450635285,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,compound_q,False,608,0.006828327712259795,0.003414008021354674,0.010180128141093937,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,compound_q,True,392,0.004771098190424391,0.000877537763341752,0.008617310428700477,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,"Culture, Arts & Entertainment",189,0.009430834330368714,0.004196747107270324,0.014850388296487254,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,Food & Cooking,91,-0.003660866192408968,-0.01325293919651499,0.005954662445700645,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,"Geography, Buildings & Landmarks",72,0.0016026088485011298,-0.008778546212448009,0.011938253376218998,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,"History, Geography & National Identity",102,0.010752943995731335,0.0018775765607559611,0.019629010845438322,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,"Objects, Materials & Clothing",65,0.009122181855715237,-0.00020578903265488596,0.01893046667178471,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,"People, Society & Education",160,0.006739611799518269,0.0008536296834548353,0.013022702224552634,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,Religion & Spirituality,133,0.009734963414663062,0.002935595926186793,0.01636167673538801,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,Sports & Recreation,85,0.006831592905755133,0.0009322541659953495,0.012838404371457933,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,category,Vehicles & Transportation,103,-0.0018087231997147423,-0.01064153499298498,0.0068785339545663375,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,<0.5,208,0.003880685816208521,-0.0011253262917773875,0.00867252441552969,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.5-0.7,424,0.006030067239167554,0.0025742067082685483,0.009534219072534229,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.7-0.9,236,0.006458666112463353,0.0005043603248346999,0.012423282263979402,False,official
+msa,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,>=0.9,132,0.008588768015004165,2.3015084290742676e-05,0.01735476939891925,False,official
+arz,RA greedy − A2 greedy,seed 13,intent,describe features,230,0.005447616784468941,9.664578282314868e-05,0.010989531421143077,False,official
+arz,RA greedy − A2 greedy,seed 13,intent,event or activity,124,0.004209911630999656,-0.0036727972689174844,0.011954752704308878,False,official
+arz,RA greedy − A2 greedy,seed 13,intent,identify entity,80,0.012229432910680769,-0.0008491366542875821,0.025865698307752594,False,official
+arz,RA greedy − A2 greedy,seed 13,intent,other,51,0.015328983465830488,0.0015866509839600274,0.028607112052393885,False,official
+arz,RA greedy − A2 greedy,seed 13,intent,purpose or inference,104,-0.0019734702431238615,-0.01068741617581019,0.006668056461673508,False,official
+arz,RA greedy − A2 greedy,seed 13,intent,significance or meaning,225,0.0058175879054599335,0.0006305170522795795,0.011259407844808366,False,official
+arz,RA greedy − A2 greedy,seed 13,intent,type or kind,186,0.005209014620832219,-0.0008783811122499485,0.011185498960236065,False,official
+arz,RA greedy − A2 greedy,seed 13,compound_q,False,608,0.004738275157777886,0.001079206016698951,0.008426459579679526,False,official
+arz,RA greedy − A2 greedy,seed 13,compound_q,True,392,0.006956212982839468,0.002699275063920993,0.011227578966289151,False,official
+arz,RA greedy − A2 greedy,seed 13,category,"Culture, Arts & Entertainment",189,0.00352025000506608,-0.002853945142062254,0.009827887964627099,False,official
+arz,RA greedy − A2 greedy,seed 13,category,Food & Cooking,91,0.006496323333991753,-0.002920187845989898,0.016162953615843592,False,official
+arz,RA greedy − A2 greedy,seed 13,category,"Geography, Buildings & Landmarks",72,0.005366072058677669,-0.0054035482514235775,0.016750953594843538,False,official
+arz,RA greedy − A2 greedy,seed 13,category,"History, Geography & National Identity",102,0.001988996477688059,-0.0059710305257170805,0.010308749900729044,False,official
+arz,RA greedy − A2 greedy,seed 13,category,"Objects, Materials & Clothing",65,0.019866530711834248,0.008828471165436965,0.031125511848009543,False,official
+arz,RA greedy − A2 greedy,seed 13,category,"People, Society & Education",160,0.002468246966600419,-0.00419678102247417,0.009162337621673941,False,official
+arz,RA greedy − A2 greedy,seed 13,category,Religion & Spirituality,133,0.0033846524425019007,-0.00398195305264982,0.010793308913707736,False,official
+arz,RA greedy − A2 greedy,seed 13,category,Sports & Recreation,85,0.01142400152543012,0.0026787324688013862,0.0199336597849341,False,official
+arz,RA greedy − A2 greedy,seed 13,category,Vehicles & Transportation,103,0.006354722004492309,-0.00303824568547091,0.016156899118886407,False,official
+arz,RA greedy − A2 greedy,seed 13,retrieval_sim,<0.5,189,0.0017002656977012675,-0.004065620426147703,0.0072264221925584056,False,official
+arz,RA greedy − A2 greedy,seed 13,retrieval_sim,0.5-0.7,378,0.004880483346010642,0.0006837446498807765,0.009012386971522889,False,official
+arz,RA greedy − A2 greedy,seed 13,retrieval_sim,0.7-0.9,262,0.008717699360301479,0.00269559943152748,0.014699949318443548,False,official
+arz,RA greedy − A2 greedy,seed 13,retrieval_sim,>=0.9,171,0.0067689861470495724,-0.000684255178560291,0.013916396598021187,False,official
+arz,RA greedy − A2 greedy,seed avg,intent,describe features,230,0.003948904293170872,-0.0010507169322691128,0.00904324417960816,False,official
+arz,RA greedy − A2 greedy,seed avg,intent,event or activity,124,0.006428249741113311,-0.0005742918019012788,0.013387218257913025,False,official
+arz,RA greedy − A2 greedy,seed avg,intent,identify entity,80,0.014219947159290303,0.0029886320047080397,0.025764753085871527,False,official
+arz,RA greedy − A2 greedy,seed avg,intent,other,51,0.011742862221462275,0.0008140518677000918,0.022999974043151135,False,official
+arz,RA greedy − A2 greedy,seed avg,intent,purpose or inference,104,0.001861152358544182,-0.006008099731153401,0.010021757243726502,False,official
+arz,RA greedy − A2 greedy,seed avg,intent,significance or meaning,225,0.00501379648844401,5.4862037852959534e-05,0.010104369134814642,False,official
+arz,RA greedy − A2 greedy,seed avg,intent,type or kind,186,0.00528688520513555,6.052398767094986e-05,0.010700920760952012,False,official
+arz,RA greedy − A2 greedy,seed avg,compound_q,False,608,0.004536938477765049,0.0012867188195518227,0.007820139982198411,False,official
+arz,RA greedy − A2 greedy,seed avg,compound_q,True,392,0.007623466352621712,0.0038117818547045252,0.011466830387255366,False,official
+arz,RA greedy − A2 greedy,seed avg,category,"Culture, Arts & Entertainment",189,0.007496212104851185,0.0017414074463398589,0.013292286246752194,False,official
+arz,RA greedy − A2 greedy,seed avg,category,Food & Cooking,91,0.003622438226427348,-0.0038880168409137976,0.011535987334373672,False,official
+arz,RA greedy − A2 greedy,seed avg,category,"Geography, Buildings & Landmarks",72,0.005447460545433886,-0.0030952853599080367,0.013966468383592582,False,official
+arz,RA greedy − A2 greedy,seed avg,category,"History, Geography & National Identity",102,0.0029202756149316945,-0.00513347367348234,0.011528364982869879,False,official
+arz,RA greedy − A2 greedy,seed avg,category,"Objects, Materials & Clothing",65,0.012378567915696363,0.0009564536657088794,0.02436161846686632,False,official
+arz,RA greedy − A2 greedy,seed avg,category,"People, Society & Education",160,0.0021028211961189903,-0.003987283029903966,0.008370971816281478,False,official
+arz,RA greedy − A2 greedy,seed avg,category,Religion & Spirituality,133,0.002365714625308385,-0.003847211946670278,0.008599480695294249,False,official
+arz,RA greedy − A2 greedy,seed avg,category,Sports & Recreation,85,0.014240955137738992,0.007466213153857808,0.021196029829043964,False,official
+arz,RA greedy − A2 greedy,seed avg,category,Vehicles & Transportation,103,0.006254044937084409,-0.0021709524408513284,0.01496850137378791,False,official
+arz,RA greedy − A2 greedy,seed avg,retrieval_sim,<0.5,189,0.0012817153644729949,-0.003480277858293459,0.0060214830243818735,False,official
+arz,RA greedy − A2 greedy,seed avg,retrieval_sim,0.5-0.7,378,0.004189951236916596,0.0004553324107665434,0.007844413483163875,False,official
+arz,RA greedy − A2 greedy,seed avg,retrieval_sim,0.7-0.9,262,0.009924747030850282,0.004304886158110228,0.015569442717249455,False,official
+arz,RA greedy − A2 greedy,seed avg,retrieval_sim,>=0.9,171,0.007722385445533437,0.0012435842152924554,0.01405358080394551,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,intent,describe features,230,0.003163547101228134,-0.0029285812637080307,0.00943131967083267,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,intent,event or activity,124,-0.004197358604400388,-0.012193166608771976,0.0036374470759784,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,intent,identify entity,80,0.00789207369089127,-0.00450270857661962,0.021525780316442228,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,intent,other,51,0.006722648938496907,-0.0026932281606337604,0.016128644288754924,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,intent,purpose or inference,104,0.0009097531437873851,-0.006285994385297482,0.008666582892720516,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,intent,significance or meaning,225,0.005099643601311578,-0.00020606761508517888,0.010512191454569497,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,intent,type or kind,186,0.004690766334533692,-0.0023185649786585114,0.011550606803227491,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,compound_q,False,608,0.003114698356703708,-0.0005747179623301084,0.0068323546334316835,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,compound_q,True,392,0.003576899061397632,-0.0008557341916828701,0.008003859434809002,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,"Culture, Arts & Entertainment",189,0.0026235220924256354,-0.0037169281373579015,0.009042010192202507,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,Food & Cooking,91,-0.0017740274523640727,-0.010736974746316344,0.0072883480689027785,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,"Geography, Buildings & Landmarks",72,0.000306957297854958,-0.00908879376947879,0.009319703467190259,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,"History, Geography & National Identity",102,0.007685772344177845,-0.0012864755210923206,0.017127782194053427,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,"Objects, Materials & Clothing",65,0.009321699692652778,-0.005163619587054617,0.025172300866016982,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,"People, Society & Education",160,0.010214941948652268,0.0040800448134541535,0.01649032522924244,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,Religion & Spirituality,133,0.0017523510115487226,-0.006326177828293994,0.009548199905040567,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,Sports & Recreation,85,0.0024113023982328514,-0.006754122446565071,0.011681258783620942,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,category,Vehicles & Transportation,103,-0.005076722612658749,-0.013785871718693705,0.0033575730850395674,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,<0.5,189,-0.00047197606828477647,-0.005286535999131581,0.004374248987783197,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.5-0.7,378,0.0006641554769384801,-0.0032507539268523925,0.004826183262325466,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.7-0.9,262,0.00427769818378769,-0.0021820758305888138,0.010873415537235392,False,official
+arz,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,>=0.9,171,0.011773548628154554,0.0036728097245707185,0.019605863791460183,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,intent,describe features,230,0.004076785540235215,-0.0015872355971647343,0.009968556768220402,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,intent,event or activity,124,-0.0033351716495329344,-0.010925337520017418,0.004329048561793496,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,intent,identify entity,80,0.005038618793090188,-0.006233552607397239,0.01696894530206919,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,intent,other,51,0.004239051170598444,-0.003261614108786865,0.011763942874724561,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,intent,purpose or inference,104,0.0017857031944470488,-0.005583065791198841,0.009519948394825822,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,intent,significance or meaning,225,0.003262182871500651,-0.0019018440688097927,0.008613367204312926,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,intent,type or kind,186,0.005611432495937555,-0.0005989186118580524,0.011840916371580515,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,compound_q,False,608,0.0027711187211567887,-0.0006512449711169055,0.006220605023401344,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,compound_q,True,392,0.0036274771503850725,-0.0006295313070319117,0.007927262871747926,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,"Culture, Arts & Entertainment",189,0.0028776287822286075,-0.0030269021762952186,0.008817106740289678,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,Food & Cooking,91,-0.001578018342182314,-0.01016776807906427,0.0070940976341565395,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,"Geography, Buildings & Landmarks",72,0.002270201841990153,-0.006319156020051912,0.010795114161791618,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,"History, Geography & National Identity",102,0.00263719056166855,-0.005743757893447,0.011632249976684845,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,"Objects, Materials & Clothing",65,0.01058274752054459,-0.0025161266174071905,0.024672009303019587,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,"People, Society & Education",160,0.008189129705230391,0.0019222246203571514,0.014609953400989372,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,Religion & Spirituality,133,0.004675507246701044,-0.002290865058140053,0.011801399212134512,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,Sports & Recreation,85,-0.0004126784848231917,-0.009351565943044782,0.00851227569229462,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,category,Vehicles & Transportation,103,-0.003017602422090793,-0.011275883327602952,0.005218424640812916,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,<0.5,189,-0.0020501420190935627,-0.006437463159599004,0.0023259353043751283,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.5-0.7,378,0.0008527354798829932,-0.0029247455955918296,0.004747525513224708,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.7-0.9,262,0.005933235013151293,9.570735632311915e-05,0.011809549433281104,False,official
+arz,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,>=0.9,171,0.009458751357786838,0.0014052205354149589,0.0172215739305024,False,official
+ajp,RA greedy − A2 greedy,seed 13,intent,describe features,230,0.005944663286209106,4.016336539517189e-05,0.011902740552373553,False,official
+ajp,RA greedy − A2 greedy,seed 13,intent,event or activity,124,-0.0032212109335007207,-0.010517114016317552,0.0038431785039363345,False,official
+ajp,RA greedy − A2 greedy,seed 13,intent,identify entity,80,0.0006361782550811754,-0.01002379121258855,0.010850636791437857,False,official
+ajp,RA greedy − A2 greedy,seed 13,intent,other,51,-0.0007443825403849283,-0.015807823456969915,0.014203461887789705,False,official
+ajp,RA greedy − A2 greedy,seed 13,intent,purpose or inference,104,0.0003773369468175448,-0.006473306294244069,0.007461947503571326,False,official
+ajp,RA greedy − A2 greedy,seed 13,intent,significance or meaning,225,0.004994723002115885,-0.0006078017354011534,0.010601112531291104,False,official
+ajp,RA greedy − A2 greedy,seed 13,intent,type or kind,186,0.01139690831143369,0.005113906613601152,0.017810603840056286,False,official
+ajp,RA greedy − A2 greedy,seed 13,compound_q,False,608,0.0026325060936965433,-0.0009144662683339499,0.00622965101838896,False,official
+ajp,RA greedy − A2 greedy,seed 13,compound_q,True,392,0.006793597218941669,0.002481943167441962,0.011107412775104143,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,"Culture, Arts & Entertainment",189,0.005203861723501215,-0.00013904198609962777,0.010629417159885324,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,Food & Cooking,91,0.0032641468467293207,-0.0069266005368023124,0.012918889064055222,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,"Geography, Buildings & Landmarks",72,0.012153018679883743,0.0019329403630561268,0.023477455890840944,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,"History, Geography & National Identity",102,0.004633730533076266,-0.005129078220503004,0.014719923644089231,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,"Objects, Materials & Clothing",65,0.00014200852467463395,-0.010787521646572993,0.010709883524821351,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,"People, Society & Education",160,0.0006915628910064697,-0.004992357762530446,0.006251491829752921,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,Religion & Spirituality,133,0.003804418825565425,-0.003064916691833867,0.01056359377794696,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,Sports & Recreation,85,0.013472058492548325,0.0038266418961917614,0.023496698018382577,False,official
+ajp,RA greedy − A2 greedy,seed 13,category,Vehicles & Transportation,103,-0.0013161608316365945,-0.011673102809966189,0.008933825501539172,False,official
+ajp,RA greedy − A2 greedy,seed 13,retrieval_sim,<0.5,221,0.003347326188065887,-0.0012860070256625904,0.008019457892325128,False,official
+ajp,RA greedy − A2 greedy,seed 13,retrieval_sim,0.5-0.7,380,0.0025883898923271583,-0.0016766260525113658,0.006945604713339556,False,official
+ajp,RA greedy − A2 greedy,seed 13,retrieval_sim,0.7-0.9,234,-0.0008201925163595105,-0.007568974735645152,0.0057079835261544575,False,official
+ajp,RA greedy − A2 greedy,seed 13,retrieval_sim,>=0.9,165,0.016558979496811375,0.009675239198135606,0.023787406664906127,False,official
+ajp,RA greedy − A2 greedy,seed avg,intent,describe features,230,0.004574197617130004,-0.00041205927081730065,0.009630917142266807,False,official
+ajp,RA greedy − A2 greedy,seed avg,intent,event or activity,124,-0.0039003775004417735,-0.010466139671462841,0.0026426009793755704,False,official
+ajp,RA greedy − A2 greedy,seed avg,intent,identify entity,80,-0.0002787326773007706,-0.01064836092914145,0.0097932763149341,False,official
+ajp,RA greedy − A2 greedy,seed avg,intent,other,51,-0.004994919097501469,-0.0158751156984591,0.006433295745865188,False,official
+ajp,RA greedy − A2 greedy,seed avg,intent,purpose or inference,104,0.00044771799674400703,-0.0052352985176138435,0.006224649600111522,False,official
+ajp,RA greedy − A2 greedy,seed avg,intent,significance or meaning,225,0.004221260282728407,-0.0008411201635996502,0.009299793614281548,False,official
+ajp,RA greedy − A2 greedy,seed avg,intent,type or kind,186,0.010088763997546232,0.004175892368119252,0.015921226141166516,False,official
+ajp,RA greedy − A2 greedy,seed avg,compound_q,False,608,0.0015904818122324162,-0.0014287868204216193,0.004703933886954917,False,official
+ajp,RA greedy − A2 greedy,seed avg,compound_q,True,392,0.005605159568137864,0.0016186720482548897,0.009556276394295043,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,"Culture, Arts & Entertainment",189,0.003989855974019098,-0.0009856103431610842,0.009031805616837954,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,Food & Cooking,91,0.0021184337881458553,-0.0064960690645071255,0.010761989827776125,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,"Geography, Buildings & Landmarks",72,0.009184684742380066,8.094079654525683e-05,0.019349989460574254,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,"History, Geography & National Identity",102,0.004784748834722182,-0.003706820435773311,0.013435841264093619,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,"Objects, Materials & Clothing",65,0.004852960965572253,-0.003834574658137104,0.013824799526960415,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,"People, Society & Education",160,0.000867868959903717,-0.0041750733026613765,0.005826147325957811,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,Religion & Spirituality,133,0.002605707274941276,-0.0033034691610431943,0.00840442928679306,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,Sports & Recreation,85,0.008371833960215246,-4.630680177726467e-05,0.01700217016771728,False,official
+ajp,RA greedy − A2 greedy,seed avg,category,Vehicles & Transportation,103,-0.0043148824697945105,-0.014567453734890157,0.005726790871820782,False,official
+ajp,RA greedy − A2 greedy,seed avg,retrieval_sim,<0.5,221,0.0023418619981538462,-0.0016034077083183476,0.006344398190892478,False,official
+ajp,RA greedy − A2 greedy,seed avg,retrieval_sim,0.5-0.7,380,0.002208647288774187,-0.001552731930686719,0.006126270725538854,False,official
+ajp,RA greedy − A2 greedy,seed avg,retrieval_sim,0.7-0.9,234,-0.002699491644856598,-0.00852321978138383,0.003287933711652395,False,official
+ajp,RA greedy − A2 greedy,seed avg,retrieval_sim,>=0.9,165,0.014782297370409725,0.008762083601469944,0.021027524104022016,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,intent,describe features,230,0.002346985236458155,-0.0035564781142317743,0.008347041166347,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,intent,event or activity,124,0.0005299309569020416,-0.006149978899667339,0.007614311287480009,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,intent,identify entity,80,0.008186173439025878,-0.0025614126399159426,0.019177142605185507,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,intent,other,51,0.007802799636242435,-0.006993006871027108,0.022491537092947492,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,intent,purpose or inference,104,0.002172696475799267,-0.005311432967965419,0.009916291328576889,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,intent,significance or meaning,225,0.003203067779541017,-0.0025045697622828995,0.009033436755339306,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,intent,type or kind,186,0.00481257547614395,-0.0011400457832121062,0.01069541366029811,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,compound_q,False,608,0.00216530626149554,-0.0013125786753861528,0.005709798675716708,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,compound_q,True,392,0.005570505650676027,0.001377055007128082,0.009864092188678224,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,"Culture, Arts & Entertainment",189,0.002926284989351948,-0.0023676563901876015,0.00825082241858124,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,Food & Cooking,91,0.0012721065636519548,-0.00827879086955563,0.010150241786307024,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,"Geography, Buildings & Landmarks",72,0.004949133429262372,-0.006692981264657446,0.017349955046342472,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,"History, Geography & National Identity",102,0.004811784216001923,-0.005259013921022416,0.015109530325029414,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,"Objects, Materials & Clothing",65,0.002428182271810678,-0.0066362395194860604,0.011941787508817818,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,"People, Society & Education",160,0.0007679253816604608,-0.005097778877243399,0.006913358196616172,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,Religion & Spirituality,133,0.010469287409818262,0.003078510035249524,0.018291963367982018,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,Sports & Recreation,85,0.006730053004096534,-0.0016619813091614667,0.015591381051961112,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,category,Vehicles & Transportation,103,-0.0025339259684664522,-0.012378919327143327,0.0070968018862807725,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,<0.5,221,0.001022276026091424,-0.0037217610427157373,0.0059476473077929365,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.5-0.7,380,0.005598046748261702,0.0014925912963716606,0.009809850234734383,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,0.7-0.9,234,-0.0007307924266554351,-0.0067053911713962884,0.005230905618677791,False,official
+ajp,RA beam-4 − A2 beam-4,seed 13,retrieval_sim,>=0.9,165,0.007987691416884912,-4.837160760705261e-06,0.016215143014084207,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,intent,describe features,230,0.0025817137697468663,-0.002921524183905639,0.008282655466725864,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,intent,event or activity,124,0.0019349055264585768,-0.004204909635647646,0.008260975742051679,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,intent,identify entity,80,0.0052481092512607535,-0.005489351904640597,0.016323559259374933,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,intent,other,51,0.010293615409751336,-0.004866703507167848,0.025418339582050538,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,intent,purpose or inference,104,0.0034116838987057006,-0.0029642482550862595,0.009695940765623861,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,intent,significance or meaning,225,0.005207891111020688,-0.0002082714857878509,0.010783191493263946,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,intent,type or kind,186,0.004360039067524739,-0.0013716405598066142,0.010052091735131424,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,compound_q,False,608,0.003919212180271483,0.000620302250772192,0.007285689125491079,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,compound_q,True,392,0.004421485879388797,0.00040184121933721604,0.008332681891565422,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,"Culture, Arts & Entertainment",189,0.0028362733556690253,-0.0021646358716634986,0.007978637566431907,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,Food & Cooking,91,0.0031769666479620796,-0.006049002930794876,0.011800805918681321,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,"Geography, Buildings & Landmarks",72,0.0031403148615801795,-0.008247206622251759,0.015067566241379142,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,"History, Geography & National Identity",102,0.00893283085106245,-0.0007798652000286995,0.019196612431722538,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,"Objects, Materials & Clothing",65,0.002254559443547167,-0.00587022772202126,0.010909426571466976,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,"People, Society & Education",160,0.001451399301489191,-0.003976303795352579,0.007126263451452053,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,Religion & Spirituality,133,0.009657978563380427,0.0028169329415885444,0.016855585593776895,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,Sports & Recreation,85,0.00768827153187172,-0.0005587709417530154,0.016468169689178466,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,category,Vehicles & Transportation,103,-0.0015834180282543334,-0.010420365853409936,0.007063027637676134,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,<0.5,221,0.002420749329873338,-0.0018320270860357009,0.006985183372576669,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.5-0.7,380,0.0063023005138363765,0.002446126548344631,0.010295643193418517,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,0.7-0.9,234,-0.0007086365650861676,-0.006646869864389086,0.005208966626316057,False,official
+ajp,RA beam-4 − A2 beam-4,seed avg,retrieval_sim,>=0.9,165,0.008194331087247288,0.001022847096125287,0.015725433504340622,False,official

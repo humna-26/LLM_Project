@@ -1,0 +1,17 @@
+track,comparison,metric,diff,ci_low,ci_high,p_two_sided,n_boot,seed
+en,RA greedy s13 − A2 greedy,wrong_country,-0.006,-0.015,0.003,0.206,10000,13
+en,RA greedy seed-avg − A2 greedy,wrong_country,-0.006666666666666668,-0.014666666666666668,0.0006666666666666662,0.0742,10000,13
+en,RA beam-4 s13 − A2 beam-4,wrong_country,0.003,-0.003,0.009,0.4524,10000,13
+en,RA beam-4 seed-avg − A2 beam-4,wrong_country,0.003999999999999999,-0.002333333333333334,0.010333333333333332,0.2314,10000,13
+msa,RA greedy s13 − A2 greedy,wrong_country,-0.004,-0.014,0.006,0.4752,10000,13
+msa,RA greedy seed-avg − A2 greedy,wrong_country,-0.0016666666666666683,-0.011000000000000001,0.0076666666666666645,0.6854,10000,13
+msa,RA beam-4 s13 − A2 beam-4,wrong_country,-0.001,-0.01,0.008,0.907,10000,13
+msa,RA beam-4 seed-avg − A2 beam-4,wrong_country,0.001333333333333333,-0.007333333333333334,0.009666666666666665,0.7922,10000,13
+arz,RA greedy s13 − A2 greedy,wrong_country,0.007,-0.001,0.016,0.126,10000,13
+arz,RA greedy seed-avg − A2 greedy,wrong_country,0.006666666666666666,-1.781907954523371e-18,0.013333333333333332,0.0616,10000,13
+arz,RA beam-4 s13 − A2 beam-4,wrong_country,0.004,-0.006,0.014,0.4948,10000,13
+arz,RA beam-4 seed-avg − A2 beam-4,wrong_country,0.0036666666666666653,-0.006666666666666667,0.013666666666666664,0.507,10000,13
+ajp,RA greedy s13 − A2 greedy,wrong_country,-0.006,-0.017,0.005,0.3458,10000,13
+ajp,RA greedy seed-avg − A2 greedy,wrong_country,-0.012666666666666668,-0.023,-0.0030000000000000027,0.0066,10000,13
+ajp,RA beam-4 s13 − A2 beam-4,wrong_country,0.002,-0.01,0.014,0.818,10000,13
+ajp,RA beam-4 seed-avg − A2 beam-4,wrong_country,-0.0026666666666666687,-0.013333333333333336,0.007666666666666665,0.602,10000,13
