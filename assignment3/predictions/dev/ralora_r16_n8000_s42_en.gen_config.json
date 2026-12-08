@@ -1,0 +1,148 @@
+{
+ "system": "ralora_r16_n8000_s42",
+ "source": "lora",
+ "track": "en",
+ "split": "dev",
+ "seed": 42,
+ "args": {
+  "fp32_fix": false,
+  "inp": null,
+  "track": "en",
+  "split": "dev",
+  "out": "/kaggle/working/repo/predictions/dev/ralora_r16_n8000_s42_en.jsonl",
+  "adapter": "/kaggle/working/repo/runs/ralora_r16_n8000_s42_en/adapter_final",
+  "no_adapter": false,
+  "merge": true,
+  "system": null,
+  "batch_size": 8,
+  "limit": null,
+  "force_fp32": 0,
+  "max_new_tokens": null,
+  "dry_run": false,
+  "config": null,
+  "exemplars": "/kaggle/working/repo/exemplars/exemplars_en.json",
+  "n_exemplars": 2,
+  "num_beams": 1,
+  "seed": 42
+ },
+ "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+ "adapter": "/kaggle/working/repo/runs/ralora_r16_n8000_s42_en/adapter_final",
+ "adapter_sha256": "f9c1d8a25b71d93a710663a57d51c504e2601bc111d4ad7b1148c54e2f479ea6",
+ "merged": true,
+ "dtype_main": "float16",
+ "decoding": "greedy, do_sample=False",
+ "exemplars": {
+  "file": "/kaggle/working/repo/exemplars/exemplars_en.json",
+  "k": 2
+ },
+ "max_new_tokens": 64,
+ "batch_size": 8,
+ "min_pixels": 200704,
+ "max_pixels": 602112,
+ "padding_side": "left",
+ "system_prompt": "You are an expert on the cultures of the Middle East and North Africa. You answer questions about photos accurately and concisely.",
+ "instruction": "Answer in English. Write one or two complete sentences that answer every part of the question. Do not add anything else.",
+ "n_split": 1000,
+ "limit": null,
+ "n_rows": 1000,
+ "complete": true,
+ "n_new_items": 1000,
+ "sec_per_item_main": 1.2139,
+ "n_degenerate_fp16": 4,
+ "forced_fp32_ids": [],
+ "n_needs_fp32": 0,
+ "needs_fp32_file": null,
+ "n_fp32_fallback": 4,
+ "fp32_fix": [
+  {
+   "n": 4,
+   "ids": [
+    "d20d49ca3950c090964d138f7ef4cf98af2a9d7d09335bb12758d7563e287556",
+    "299dc46bbb0b3ca23210d73492c171114f50331b794a472b4dcb318c6bbc16ee",
+    "6ed3abe11a88d8d602e0c647dc2aacba4e2aada5f07e91c4fa1995cf2e6c09c4",
+    "75ccbfc31cfbefdab7309aec35f06ddd2e5615ff2c489fa7d4642471629aa06f"
+   ],
+   "still_degenerate": [],
+   "sec_per_item": 6.243,
+   "total_sec": 25.0,
+   "model_load_sec": 7.8,
+   "dtype": "float32",
+   "batch_size": 1,
+   "device_map": "auto",
+   "placement": {
+    "0": 18,
+    "1": 23
+   },
+   "peak_gpu_mem_bytes": {
+    "0": 8876047360,
+    "1": 6788354560
+   },
+   "finished_at": "2026-12-04T02:34:48",
+   "code": {
+    "sha256": "5b8b3b7bc9ad83afcd35119623c44a36ce9810423f2d17689f30b0c7a4a5bed6",
+    "files": {
+     "a2_common.py": "a26807d034f57dc7399d30f1bd642d09195a855c2a25274d158c1c63a60cfe88",
+     "train_lora.py": "8e81e754997c17a2d6542e6ad8399bc6c8499a0e71a87d635f429291a557a1f1",
+     "generate.py": "014d4e904e6494ada2c46ab1217a3a26205f1d91c9e8a56f5c39b45c82b78745"
+    }
+   },
+   "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2",
+    "accelerate": "1.15.0",
+    "bitsandbytes": null,
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "pillow": "13.0.0",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpu_count": 2,
+    "gpu_names": [
+     "Tesla T4",
+     "Tesla T4"
+    ],
+    "cuda_visible_devices": "0,1"
+   }
+  }
+ ],
+ "peak_gpu_mem_bytes": 8747007488,
+ "wall_time_sec": 1228.8,
+ "finished_at": "2026-12-03T23:36:07",
+ "code": {
+  "sha256": "5b8b3b7bc9ad83afcd35119623c44a36ce9810423f2d17689f30b0c7a4a5bed6",
+  "files": {
+   "a2_common.py": "a26807d034f57dc7399d30f1bd642d09195a855c2a25274d158c1c63a60cfe88",
+   "train_lora.py": "8e81e754997c17a2d6542e6ad8399bc6c8499a0e71a87d635f429291a557a1f1",
+   "generate.py": "014d4e904e6494ada2c46ab1217a3a26205f1d91c9e8a56f5c39b45c82b78745"
+  }
+ },
+ "versions": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.21.2",
+  "accelerate": "1.15.0",
+  "bitsandbytes": null,
+  "huggingface_hub": "1.33.0",
+  "tokenizers": "0.23.3",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "pillow": "13.0.0",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "gpu_count": 1,
+  "gpu_names": [
+   "Tesla T4"
+  ],
+  "cuda_visible_devices": "0"
+ },
+ "previous_runs": []
+}
