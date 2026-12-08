@@ -14,7 +14,7 @@ seed differs (LoRA init, data order, dropout). Kaggle account `abehahussain`, GP
 Seed 7 follow-up inputs: the output of `notebook518492d5a0` (repo, adapters, exemplars, partial predictions),
 `humna2003/mmcqa-a2-inputs` and `humna2003/mmcqa-a2-lora`.
 
-Output files (not in git: zips and adapters are ignored by `.gitignore`; kept on Kaggle and shared by WhatsApp):
+Output files (not in git: zips and adapters are ignored by `.gitignore`; kept on Kaggle):
 - `a3_ralora_seed_outputs.zip` of seed 7 (adapters, train logs, incomplete ajp beam-4 file: do not use that file)
 - `a3_ralora_seed_outputs.zip` of seed 42 (complete)
 - `a3_seed7_followup_outputs.zip` (completed seed-7 dev predictions, corrected scores, logs)
