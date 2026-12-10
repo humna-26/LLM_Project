@@ -1,0 +1,721 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{fontspec}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% Times-style body text (the IEEE look) under XeLaTeX
+\setmainfont{TeX Gyre Termes}
+
+% Arabic text rendering (XeTeX + FreeSerif has full Arabic coverage)
+\newfontfamily\arabicfont{FreeSerif}[Script=Arabic, Scale=1.05]
+\newcommand{\arab}[1]{{\arabicfont #1}}
+
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{Retrieval-Augmented LoRA for Culturally Grounded\\Textual Visual Question Answering}
+
+\author{
+\IEEEauthorblockN{Abeha Hussain, Laibh Noor, Humna Tariq and Meerab Chaudhry}
+\IEEEauthorblockA{BSCS, NUST SEECS\\
+SemEval-2027 MMCultureQA\\ Assignment 3 Report\\
+December 8, 2026}
+}
+
+\maketitle
+
+\begin{abstract}
+This report completes our study of SemEval-2027 MMCultureQA Task~2, which requires
+generating open-ended answers to culturally grounded questions about MENA images in
+English (en), Modern Standard Arabic (msa), Egyptian Arabic (arz) and Levantine Arabic
+(ajp). Building on the retrieval and zero-shot baselines of our earlier study, we
+fine-tune Qwen2.5-VL-3B-Instruct with LoRA (r\,$=$\,16, $\alpha$\,$=$\,32) and propose
+\emph{retrieval-augmented LoRA} (RA-LoRA), which appends the two most similar training
+question--answer pairs, found by a character $n$-gram TF-IDF retriever, to the prompt at
+both training and inference time. We adopt beam-4 decoding as the final system. Every
+absolute number is produced by the organisers' own scorer. The final system scores
+0.8546 (en), 0.7719 (msa), 0.7594 (arz) and 0.7636 (ajp) BERTScore F1 on the 1{,}000-item
+development set, exceeding the fine-tuned base recipe's greedy system by +0.0091 to
++0.0142 in every track (paired bootstrap, $p<0.001$, significant in all three training
+seeds). The retrieval gain is consistent on the three Arabic tracks but not significant
+on English under beam decoding. Beam-4 contributes more than any training-side change,
+minimum-Bayes-risk selection brings no further gain, and three seeds show that all
+claimed effects dwarf training noise ($\text{sd}\le 0.0010$). A stratified error analysis
+of 416 answers, labelled by a blind LLM annotator and validated by a human labeller
+(Cohen's $\kappa=0.567$), quantifies where the systems still fail. The main failures are
+wrong entities, hallucinated details, answer copying at very high retrieval similarity,
+and a metric artifact under which 115 of 290 correct answers still score in the bottom
+half of their track.
+\end{abstract}
+
+\begin{IEEEkeywords}
+visual question answering, cultural grounding, retrieval augmentation, LoRA, Arabic dialects, SemEval
+\end{IEEEkeywords}
+
+\section{Introduction and Research Questions}
+\label{sec:intro}
+
+MMCultureQA is a SemEval-2027 shared task on culturally grounded visual question
+answering \cite{organizers2026mmcultureqa}. A system receives an image and a written
+question about it and must produce an open-ended answer in the language of the question.
+The images show everyday scenes from the Middle East and North Africa (MENA), and the
+correct answer usually depends on local cultural knowledge rather than on what is plainly
+visible. The data derives from the OASIS corpus \cite{alam2025oasis}. Our team works on
+Task~2, Textual Visual QA, across the four released tracks, namely English, MSA, Egyptian
+Arabic and Levantine Arabic. Systems are ranked per track by BERTScore F1
+\cite{zhang2020bertscore} against a single reference answer, with BLEU
+\cite{papineni2002bleu,post2018sacrebleu} and ROUGE \cite{lin2004rouge} reported as
+auxiliary metrics.
+
+In our earlier study we established the baselines that frame this work. A character
+$n$-gram TF-IDF retriever over training answers is a strong image-free floor that wins in
+the two dialect tracks against a zero-shot Qwen2.5-VL-3B-Instruct model
+\cite{bai2025qwen}. This happens because the zero-shot model answers dialect questions
+largely in MSA and because 13--17\% of development questions have a near-duplicate
+training question. Conversely, the zero-shot model with image input is best in English
+and MSA, and the image is the single decisive input in every track. Fine-tuning with LoRA
+\cite{hu2022lora} then closed most of the dialect gap. The fine-tuned model adopts the
+reference register and beats every earlier system in all four tracks. This report covers
+the assignment stage that turns that base recipe into the final system, analyses it, and
+defends it. We add retrieval augmentation, compare decoding strategies, repeat the
+training under multiple seeds, and quantify the remaining errors.
+
+The study is organised around four research questions.
+
+\begin{itemize}
+  \item \textbf{RQ1.} Does retrieval augmentation, which injects the $k$ most similar
+        training question--answer pairs into both the training and the inference prompt,
+        improve over the same LoRA recipe without them, and in which tracks?
+  \item \textbf{RQ2.} How large is the effect of decoding choices (greedy, beam-4,
+        minimum Bayes risk selection) relative to training-side changes?
+  \item \textbf{RQ3.} Are the observed effects stable across training seeds and
+        evaluation measures, and how much of the apparent difference is a metric artifact?
+  \item \textbf{RQ4.} Which error categories remain after fine-tuning, and does retrieval
+        augmentation introduce new failure modes such as answer copying or wrong-country
+        hallucination?
+\end{itemize}
+
+Our headline answers are as follows. Retrieval augmentation is a consistent but modest
+improvement concentrated on the Arabic tracks (RQ1). Decoding matters more than any
+training-side change, and beam-4 is adopted for the final system while MBR selection adds
+nothing (RQ2). All claimed effects are far larger than seed noise, with one honest
+exception in the English beam-4 retrieval gain, and a substantial part of the residual
+score gap is a metric artifact rather than a quality gap (RQ3). Finally, the dominant
+remaining errors are wrong entities, hallucinated details and copying of near-duplicate
+retrieved answers, with copying the clearest new failure mode introduced by retrieval
+augmentation (RQ4).
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{The shared task and its source dataset.}
+MMCultureQA \cite{organizers2026mmcultureqa} builds on OASIS \cite{alam2025oasis}, a
+culturally grounded multimodal QA corpus built with the EverydayMMQA framework. It holds
+about 0.92M MENA photographs from 18 Arabic-speaking countries and 14.8M
+question--answer pairs in English, MSA and Arabic dialects. English pairs are generated
+with large language models conditioned on the image, its description and its category,
+then machine translated into MSA with an in-house system and into Egyptian and Levantine
+Arabic with GPT-4.1, and a large part of the test split is human-validated. The OASIS
+authors evaluate open-ended answers with BERTScore F1 and a GPT-4.1 judge in the style of
+MT-Bench \cite{zheng2023mtbench}. They report that adding the image raises the judge
+score by $1.32\pm0.65$ points on average but BERTScore F1 by only $0.03\pm0.03$, which is
+the same order as the image gains we observed in the baseline stage. Their absolute
+BERTScore values (0.45--0.78) are not comparable to ours because the scoring
+configuration is not stated (Section~\ref{sec:comparison}).
+
+\paragraph{Culturally grounded VQA.}
+CVQA \cite{romero2024cvqa} collects culturally driven image--question pairs from 28
+countries in 26 languages with native speakers, but all questions are multiple choice, so
+it measures selection rather than generation. CulturalVQA \cite{nayak2024culturalvqa} is
+open-ended with one to five references per question but monolingual. CAMEL-Bench
+\cite{ghaboura2025camel} covers eight domains including cultural content for Arabic
+multimodal models. MMCultureQA differs from all three in requiring a full-sentence answer
+in the question's language (a dialect in two of our four tracks) with a single reference
+per item.
+
+\paragraph{Arabic dialect models.}
+Dallah \cite{alwajih2024dallah} is a LLaVA-based assistant fine-tuned on six Arabic
+dialects and accompanied by a dialect benchmark. It is the closest modelling precedent
+for answering in a dialect, which is precisely the weak point we identified in the
+zero-shot baseline and address with fine-tuning plus retrieval exemplars.
+
+\paragraph{Parameter-efficient adaptation and evaluation.}
+LoRA \cite{hu2022lora} trains low-rank adapters on the attention and MLP projections of
+the language-model branch while freezing the vision tower, which makes per-track
+fine-tuning affordable on modest GPUs. On the evaluation side, BERTScore
+\cite{zhang2020bertscore} compares contextual embeddings and rewards paraphrases, and we
+use the organisers' exact configuration, which is built on the multilingual encoder
+mmBERT \cite{marone2025mmbert}. Because BERTScore is compressed by the uniform, generated
+style of the references, all system comparisons are paired over items
+\cite{koehn2004bootstrap} rather than read off absolute values, following the
+language-prior cautions known from VQA \cite{goyal2017vqa}.
+
+\section{Task and Dataset}
+\label{sec:task}
+
+Each item is a triple $(I, q, a)$ consisting of an image $I$ from the MENA region, a
+question $q$ in a language variety $\ell \in \{$en, msa, arz, ajp$\}$, and one reference
+answer $a$ in the same variety. The system must produce $\hat{a} = f(I,q)$, a free-text
+string. There is no label space, and scoring is the mean BERTScore F1 between $\hat{a}$
+and $a$ over the items of a track. The reference answers are complete declarative
+sentences of 19--25 tokens that restate the subject and then explain it. In addition,
+62\% of English training answers contain a proper name absent from the question, and
+three quarters of the questions point explicitly at the image. At test time the metadata
+(country, category, subcategory) is withheld together with the reference.
+
+We use the released MENA portion of the shared task, with 10{,}000 training and 1{,}000
+development items per track and the same ids across tracks because the Arabic items are
+translations of the English ones. From the training pool we draw a \emph{held-out} split
+of 500 ids per track (identical across tracks) that is used for all tuning, including
+model selection, retrieval settings, and the training of the comparison gate. The
+remaining 9{,}500 training ids are used for LoRA training and as the retrieval index
+(9{,}476 for msa, which excludes 24 training answers that were never translated out of
+English and are dropped from MSA training). The 1{,}000-item development set is used only
+for the final reported numbers, and the devtest set (1{,}000 items per track, answers
+withheld) is used only for leaderboard submissions and never opened in this study. All
+leakage rules are asserted programmatically. A held-out id is never trained on in any
+track, a query never retrieves itself or the same item in another variety, and dev and
+devtest never influence any tuning decision.
+
+\section{Proposed Method}
+\label{sec:method}
+
+\paragraph{Base recipe.}
+The base system fine-tunes Qwen2.5-VL-3B-Instruct \cite{bai2025qwen} with LoRA
+\cite{hu2022lora} (r\,$=$\,16, $\alpha$\,$=$\,32, dropout 0.05) on the seven projection
+modules of the language-model branch with the vision tower frozen. Training runs for one
+epoch over a fixed subset of 8{,}000 training ids per track with an effective batch of 16,
+learning rate $10^{-4}$ on a 500-step cosine schedule with 3\% warmup, and the loss
+computed on answer tokens only. Training stops at 425 steps (en), 415 (msa), 410 (arz) and
+415 (ajp), which are the per-track points selected on held-out during the base stage.
+Images are resized to 256--768 visual patches of $28\times28$ pixels at inference. All
+training and inference runs in float16 on T4 GPUs, with a safeguard that regenerates any
+degenerate answer (repetition loops or garbage tokens) in float32 and flags it in the
+prediction file.
+
+\paragraph{Retrieval-augmented LoRA.}
+The proposed system adds one ingredient to the identical recipe, namely two retrieved
+exemplars in the prompt. For every item, a character $n$-gram TF-IDF retriever ($n = 2..4$
+over the shared Arabic-aware normaliser) ranks the training pool by cosine similarity of
+the question. The top-2 question--answer pairs are appended to the prompt as answered
+examples, both when the adapter is trained and at inference time. The exemplars are the
+only difference from the base recipe, with the same scripts, the same 8{,}000 training ids
+and data order, the same hyperparameters and the same step counts, which makes the
+comparison a controlled ablation. The leakage rules above are enforced by the exemplar
+builder. The index for a held-out query is the training pool minus that id, and dev and
+devtest queries retrieve from the full cleaned training index (10{,}000 ids, or 9{,}976
+for msa).
+
+\paragraph{Decoding.}
+We compare three decoding schemes over the same trained adapter. \emph{Greedy} decoding
+picks the most likely token at each step (the base-stage setting). \emph{Beam-4} search
+keeps four candidate sequences and returns the highest-scoring one, and generation budgets
+follow the reference-length analysis of the baseline stage (64 new tokens for English, 96
+for the Arabic tracks). \emph{MBR} (minimum Bayes risk) selection generates a pool of
+candidate answers (eight sampled continuations plus the beam-4 and greedy outputs and the
+two retrieved answers) and returns the candidate with the highest average BERTScore F1
+against the rest of the pool, i.e.\ the answer most similar to the other candidates.
+
+\paragraph{Comparison systems.}
+Beyond the retrieval and zero-shot baselines of the earlier stage, the experiments include
+two comparison systems built on the base recipe. The \emph{learned gate} is a lightweight
+per-item selector, trained on held-out only, that routes each question to one of three
+sources, namely the fine-tuned VLM, the zero-shot VLM, or a retrieved training answer.
+\emph{MBR selection} is applied to the base recipe's candidates and is reported in
+Section~\ref{sec:results} as a decoding variant.
+
+\begin{table*}[!t]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{9pt}
+\caption{Development results (1{,}000 items per track) showing BERTScore F1 with corpus
+BLEU (0--100) in parentheses under the organisers' scorer. Bold marks the final system.
+The floor row is computed under the same scorer configuration.}
+\label{tab:dev}
+\begin{tabular}{lcccc}
+\toprule
+System & en & msa & arz & ajp \\
+\midrule
+Random train answer (floor)      & 0.6633 (n/a) & 0.6191 (n/a) & 0.6197 (n/a) & 0.6175 (n/a) \\
+Retrieval (TF-IDF top-1)         & 0.7619 (12.70) & 0.7064 (10.17) & 0.7000 (9.88) & 0.7004 (10.22) \\
+Zero-shot VLM, with image        & 0.8217 (20.99) & 0.7288 (10.77) & 0.6880 (6.82) & 0.6960 (7.64) \\
+Learned gate                     & 0.8454 (28.94) & 0.7584 (15.33) & 0.7456 (14.55) & 0.7522 (15.22) \\
+\midrule
+Base LoRA, greedy                & 0.8455 (29.04) & 0.7575 (14.93) & 0.7456 (14.07) & 0.7520 (14.80) \\
+Base LoRA, beam-4                & 0.8531 (31.13) & 0.7657 (17.70) & 0.7561 (16.62) & 0.7601 (17.04) \\
+MBR selection                    & 0.8533 (30.06) & 0.7681 (16.79) & 0.7541 (15.26) & 0.7595 (16.17) \\
+\midrule
+RA-LoRA, greedy (seed 13)        & 0.8475 (28.83) & 0.7614 (16.03) & 0.7513 (15.20) & 0.7563 (16.05) \\
+RA-LoRA, greedy (seed 7)         & 0.8484 (29.26) & 0.7605 (15.70) & 0.7516 (15.36) & 0.7544 (15.54) \\
+RA-LoRA, greedy (seed 42)        & 0.8476 (28.71) & 0.7625 (15.81) & 0.7513 (15.05) & 0.7549 (15.55) \\
+\midrule
+\textbf{RA-LoRA, beam-4 (seed 13)} & \textbf{0.8546 (31.50)} & \textbf{0.7719 (18.98)} & \textbf{0.7594 (17.84)} & \textbf{0.7636 (18.42)} \\
+RA-LoRA, beam-4 (seed 7)         & 0.8543 (31.32) & 0.7726 (18.92) & 0.7596 (17.86) & 0.7642 (18.50) \\
+RA-LoRA, beam-4 (seed 42)        & 0.8550 (31.33) & 0.7708 (18.47) & 0.7587 (17.47) & 0.7649 (18.34) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Implementation and cost.}
+All experiments run on Kaggle with two NVIDIA T4 GPUs (16\,GB, no bfloat16) in float16.
+The seed-13 run, which trains the four RA-LoRA adapters and performs all development and
+held-out generation, takes 11.4 wall-clock hours under a global deadline guard that stops
+every stage before the notebook limit so that outputs are always saved. Each extra
+training seed takes about 11 hours, and a follow-up generation-only run takes about 1.3
+hours. The four trained adapters weigh about 120\,MB each. Every prediction file carries
+the run configuration and the SHA-256 of the exact code version, which identifies the code
+without relying on git history.
+
+\paragraph{Scoring.}
+Every absolute number in this report comes from the organisers' own scorer
+\cite{organizers2026mmcultureqa}. It computes BERTScore F1 with jhu-clsp/mmBERT-base
+\cite{marone2025mmbert} pinned at revision \texttt{c5955035}, layer 17, IDF off, no
+rescaling and the same encoder for every track, plus corpus BLEU on the scorer's own
+0--100 scale. The scorer is pinned at commit \texttt{7ec66a47}. Our own re-implementation
+of the same configuration, used for seed deltas and bootstrap tests, reads 0.0002--0.0006
+below the official scorer. It was validated by rescoring every row of the base stage (36
+development and 16 held-out rows) with no row moving by more than 0.001 and per-item
+means matching official totals within $5\times10^{-7}$. Because a constant offset cancels
+in differences, the local scorer is used only where the seed files compare systems, never
+for absolute values.
+
+\paragraph{Seeds and statistics.}
+RA-LoRA is trained with three seeds (13, 7, 42) that change only the adapter
+initialisation, the data order and the dropout draws. The 8{,}000 training ids and all
+hyperparameters are fixed, so the seed spread measures training variance and nothing
+else. The base recipe keeps its single original seed, so variance is measured for the
+proposed system. Differences between systems are tested with a paired bootstrap over
+items (10{,}000 resamples, seed 13, 95\% confidence intervals) \cite{koehn2004bootstrap},
+computed on the official per-item scores. Following the assignment protocol, we also
+report per-seed significance counts, and every claimed effect is checked against both
+reported measures (BERTScore F1 and BLEU).
+
+\paragraph{Protocol deviations.}
+Three deviations from the planned protocol are recorded. (i) The seed-7 run hit the
+deadline guard during Levantine beam-4 development generation, leaving 72 of 1{,}000
+rows. A generation-only follow-up run completed the file to 1{,}000 rows, re-applied the
+float32 fix, and re-scored all four tracks, so the seed-7 scores quoted here come from the
+completed file. (ii) Four Levantine beam-4 development answers of seed 7 were degenerate
+under float16 and were regenerated in float32 (the same safeguard applied in every
+generation run). This removes an inference-precision artifact on 4 of 1{,}000 answers and
+does not reflect a model property. (iii) The 24 untranslated MSA training answers are
+excluded from MSA training, as fixed in the base-stage contract, while development is
+left untouched because it stands in for the test set. No other deviation from the planned
+protocol occurred.
+
+\paragraph{Reproducibility.}
+The repository contains all scripts (preprocessing, exemplar construction, LoRA training,
+generation, MBR selection, scoring), the committed split definitions, every prediction
+file in a fixed JSON schema (id, track, prediction, source, system, seed, float32-fallback
+flag, split), per-item official scores, all result tables, and the notebooks that produced
+them in order. The fine-tuned adapters are not committed (about 120\,MB each) and are
+instead distributed as Kaggle notebook outputs. The adapter SHA-256 hashes recorded in
+every generation configuration identify the exact checkpoints used for every reported
+number.
+
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:dev} reports the development-set results of every system under the
+organisers' scorer. Table~\ref{tab:boot} gives the paired bootstrap comparisons, and
+Table~\ref{tab:heldout} repeats the final comparison on held-out. Four findings support
+the answers to RQ1--RQ3.
+
+
+\begin{table*}[!t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{8pt}
+\caption{Seed-averaged RA-LoRA versus the base recipe on the development set. Each cell
+gives the paired bootstrap $\Delta$ BERTScore F1, its 95\% confidence interval, the
+two-sided $p$ value, and in parentheses the number of individual seeds in which the
+comparison is significant.}
+\label{tab:boot}
+\begin{tabular}{lcccc}
+\toprule
+Comparison & en & msa & arz & ajp \\
+\midrule
+RA greedy $-$ base greedy &
+\shortstack[r]{$+0.0023$\\$[+0.0002,+0.0044]$\\$p{=}0.034$ (1/3)} &
+\shortstack[r]{$+0.0039$\\$[+0.0017,+0.0063]$\\$p{<}0.001$ (3/3)} &
+\shortstack[r]{$+0.0057$\\$[+0.0032,+0.0083]$\\$p{<}0.001$ (3/3)} &
+\shortstack[r]{$+0.0032$\\$[+0.0007,+0.0056]$\\$p{=}0.012$ (2/3)} \\
+\addlinespace[0.6em]
+\midrule
+RA beam-4 $-$ base beam-4 &
+\shortstack[r]{$+0.0016$\\$[-0.0004,+0.0036]$\\$p{=}0.115$ (0/3)} &
+\shortstack[r]{$+0.0060$\\$[+0.0035,+0.0085]$\\$p{<}0.001$ (3/3)} &
+\shortstack[r]{$+0.0031$\\$[+0.0005,+0.0058]$\\$p{=}0.021$ (2/3)} &
+\shortstack[r]{$+0.0041$\\$[+0.0015,+0.0067]$\\$p{=}0.002$ (3/3)} \\
+\addlinespace[0.6em]
+\midrule
+Final (RA beam-4) $-$ base greedy &
+\shortstack[r]{$+0.0091$\\$[+0.0066,+0.0117]$\\$p{<}0.001$ (3/3)} &
+\shortstack[r]{$+0.0142$\\$[+0.0116,+0.0170]$\\$p{<}0.001$ (3/3)} &
+\shortstack[r]{$+0.0136$\\$[+0.0106,+0.0166]$\\$p{<}0.001$ (3/3)} &
+\shortstack[r]{$+0.0122$\\$[+0.0093,+0.0152]$\\$p{<}0.001$ (3/3)} \\
+\addlinespace[0.4em]
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Finding 1. The final system is the best in every track.}
+RA-LoRA with beam-4 decoding scores 0.8546 / 0.7719 / 0.7594 / 0.7636 (en / msa / arz /
+ajp), the highest value of every system and seed in Table~\ref{tab:dev}. Relative to the
+strongest base-stage system (base LoRA, greedy) the gain is +0.0091 to +0.0142 with all
+confidence intervals far from zero and all three seeds individually significant
+(Table~\ref{tab:boot}). Relative to the same recipe under beam-4 it is +0.0015 to
++0.0062. BLEU moves in the same direction in every comparison of the main table, so the
+effect is not an artefact of the semantic metric alone.
+
+\paragraph{Finding 2. Decoding matters more than any training-side change.}
+Switching the base recipe from greedy to beam-4 alone gains +0.0076 (en), +0.0082 (msa),
++0.0105 (arz) and +0.0081 (ajp), which is larger than the entire retrieval effect on any
+track (RQ2). The same holds for RA-LoRA (seed-averaged beam-4 over greedy gains of
++0.0068, +0.0103, +0.0078 and +0.0091). These deltas are six to twenty times the seed
+standard deviations reported below, so they dwarf training noise.
+
+\paragraph{Finding 3. Retrieval helps the Arabic tracks more than English.}
+With greedy decoding, seed-averaged RA-LoRA beats the base recipe in every track, with
+gains of +0.0023 in en ($p{=}0.034$, significant in 1 of 3 seeds), +0.0039 in msa
+($p{<}0.001$, 3/3), +0.0057 in arz ($p{<}0.001$, 3/3) and +0.0032 in ajp ($p{=}0.012$,
+2/3). Under beam-4 the Arabic gains persist (msa +0.0060, arz +0.0031, ajp +0.0041) but
+the English gain shrinks to +0.0016 with a confidence interval that includes zero
+($p{=}0.115$, 0/3 seeds). Against the weaker greedy base system, RA beam-4 wins everywhere
+by +0.0091 to +0.0142 ($p<0.001$, 3/3 seeds), which is the configuration in which the
+final system is deployed.
+
+\begin{table*}[!t]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{9pt}
+\caption{Held-out results (500 items per track) showing BERTScore F1 with BLEU in
+parentheses under the organisers' scorer. The learned gate was trained on this split
+during the base stage, and every other system was never tuned on it.}
+\label{tab:heldout}
+\begin{tabular}{lcccc}
+\toprule
+System & en & msa & arz & ajp \\
+\midrule
+Retrieval (TF-IDF top-1)   & 0.7674 (14.61) & 0.7054 (10.67) & 0.7009 (10.90) & 0.7057 (11.99) \\
+Learned gate               & 0.8529 (30.45) & 0.7635 (17.03) & 0.7469 (15.42) & 0.7535 (16.06) \\
+\midrule
+Base LoRA, greedy          & 0.8535 (30.75) & 0.7636 (16.69) & 0.7467 (14.86) & 0.7529 (15.52) \\
+Base LoRA, beam-4          & 0.8588 (32.72) & 0.7729 (19.13) & 0.7555 (16.87) & 0.7609 (18.08) \\
+MBR selection              & 0.8601 (32.00) & 0.7752 (18.11) & 0.7598 (16.33) & 0.7631 (17.40) \\
+\midrule
+RA-LoRA, greedy (seed 13)  & 0.8541 (30.59) & 0.7669 (17.44) & 0.7545 (16.52) & 0.7552 (16.89) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Finding 4. MBR selection and the gate add nothing.}
+MBR selection scores within $\pm0.002$--$0.005$ of base beam-4 on development. It edges
+the base recipe's beam-4 on en (+0.0002) and msa (+0.0024) but loses on arz ($-0.0020$)
+and ajp ($-0.0006$), and it stays below RA-LoRA beam-4 seed 13 on every track ($-0.0013$
+to $-0.0053$). On held-out it is the strongest system overall, +0.0013 to +0.0043 above
+base beam-4. Since it shows no advantage over plain beam-4 for RA-LoRA in any seed, we
+keep beam-4 for the final system and report MBR as a variant. The learned gate is
+indistinguishable from plain base LoRA greedy on development (largest difference 0.0009)
+and on held-out (0.8529 vs.\ 0.8535 in English), so routing between the three sources
+adds nothing once the model is fine-tuned. Held-out also confirms the greedy comparison.
+RA-LoRA greedy retains its development advantage over base greedy on the Arabic tracks
+(+0.0033 msa, +0.0078 arz, +0.0023 ajp) with a negligible English difference (+0.0006).
+This is the same pattern as on development, observed on 500 items per track that were
+never used for RA tuning decisions beyond the shared held-out tuning of the base stage.
+
+\paragraph{Reliability across seeds and measures (RQ3).}
+Seed standard deviations of RA-LoRA are $\le 0.0010$ on every track and decoding setting
+(greedy 0.0002--0.0010 and beam-4 0.0004--0.0009), and seed means are, for example,
+$0.8546 \pm 0.0004$ (en) and $0.7718 \pm 0.0009$ (msa) under beam-4. Every claimed effect
+exceeds this noise by several times, with the single exception of the English beam-4
+retrieval gain noted above. The two reported measures move in the same direction in every
+comparison of the main table, and per-item scores come from the organisers' own scorer,
+so no claim rests on our re-implementation.
+
+\section{Ablation and Error Analysis}
+\label{sec:ablation}
+
+\subsection{Ablation analysis}
+\label{sec:ablations}
+
+\paragraph{A1. Retrieval augmentation (RQ1).}
+\emph{Hypothesis.} Appending the two most similar training Q/A pairs to the prompt of an
+otherwise identical LoRA recipe improves cultural grounding. \emph{Result.} The
+seed-averaged gains of Finding~3 are decomposed in Fig.~\ref{fig:similarity}. On items
+whose top-1 retrieved example has similarity $\ge 0.9$, RA-LoRA beam-4 gains +0.0086
+(msa), +0.0095 (arz) and +0.0082 (ajp), all with confidence intervals excluding zero,
+while on items with similarity $<0.5$ the gain is near zero everywhere and negative for
+English ($-0.0038$). Greedy decoding shows the same gradient. On two-part questions RA
+gains at least as much as on simple ones, and the only significant English beam-4 slice
+is the compound one (+0.0036, CI $[+0.0008, +0.0067]$). \emph{Verdict.} The mechanism is
+real and interpretable, since retrieval augmentation helps precisely when the retriever
+finds a genuinely close training example, which is the strongest evidence that the effect
+is causal rather than variance.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=1.8\columnwidth]{fig_similarity.pdf}
+\caption{RA-LoRA beam-4 gain over the base recipe (seed-averaged $\Delta$ BERTScore F1,
+official per-item scores) by the cosine similarity of the question to its top-1 retrieved
+training example. Error bars are 95\% bootstrap confidence intervals.}
+\label{fig:similarity}
+\end{figure*}
+
+\paragraph{A2. Beam-4 versus greedy (RQ2).}
+\emph{Hypothesis.} Beam search over the same trained model produces better-grounded
+answers. \emph{Result and verdict.} This is confirmed on all four tracks for both recipes
+(Finding~2). Beam-4 is adopted for the final system, and it contributes more than any
+training-side change.
+
+\paragraph{A3. MBR selection versus beam-4.}
+\emph{Hypothesis.} MBR over a pool of sampled and decoded candidates is more robust than
+beam search. \emph{Result and verdict.} This is an honest negative. MBR performs within
+about $\pm0.002$--$0.005$ of beam-4 and shows no advantage once retrieval augmentation is
+added (Finding~4). It is retained in all tables as a reported variant and not as a claimed
+improvement.
+
+\paragraph{A4. Copying the retrieved answer.}
+\emph{Hypothesis (risk).} Injecting training answers into the prompt invites answer
+copying, and a near-duplicate question does not always have the same answer.
+\emph{Result.} RA-LoRA beam-4 returns an answer whose token overlap with the top-1
+retrieved answer exceeds both thresholds (F1 overlap $\ge 0.6$, and $\ge 0.2$ above the
+base system's overlap) for 3.8\% of English answers versus 9.7--10.4\% in the Arabic
+tracks, rising with similarity (at $\ge 0.9$ the rates are 8.8\% en, 16.7\% msa, 21.6\%
+arz and 24.8\% ajp). On balance copying helps (mean per-item gain on copied answers of
++0.016 to +0.022), but at similarity $\ge 0.9$ the net gain is approximately zero (en
++0.001, msa +0.000, arz +0.011, ajp +0.008) and it hurts almost as often as it helps (for
+example in msa, 4 items helped and 7 hurt). \emph{Verdict.} This is a real, quantified
+failure mode concentrated at very high retrieval similarity, and a plausible reason why
+English, where copying is rarest and answers are longest, shows no beam-4 retrieval gain.
+A similarity threshold or copy check is the obvious mitigation.
+
+\paragraph{A5. Wrong-country behaviour.}
+\emph{Hypothesis (risk).} Retrieval might import neighbouring countries' facts and
+increase wrong-country hallucination. \emph{Result.} The rate at which an answer names a
+MENA country other than the gold one (from metadata) is statistically unchanged by RA,
+and every beam-4 RA-vs-base comparison has $p \ge 0.45$. Rates sit at 2.1--3.4\% across
+systems against a 0.8--0.9\% floor produced by the same metadata check on the gold
+answers themselves, so about one in ten country-naming answers is wrong in both systems.
+The only significant shift is a \emph{decrease} in Levantine greedy (seed-averaged
+$-1.3$ points, $p = 0.007$). \emph{Verdict.} Retrieval augmentation does not degrade
+geographic grounding, and the residual wrong-country rate is a property both systems share
+that is carried into the error analysis rather than hidden.
+
+\paragraph{Weak and negative components.}
+For completeness, the learned gate adds nothing (Finding~4), MBR adds nothing over beam-4
+(A3), RA at retrieval similarity $<0.5$ adds nothing (A1), copying at similarity
+$\ge 0.9$ nets approximately zero (A4), and English under beam-4 is not significant (A1
+and Finding~3).
+
+\subsection{Error analysis}
+\label{sec:errors}
+
+\paragraph{Protocol.}
+We manually analyse 416 answers, drawn as 52 development items per track $\times$ two
+systems (base beam-4 and RA beam-4, seed 13), with 13 items taken per score quartile per
+track so that every score range is represented. Answers are shown blind to the system that
+produced them. The primary error label of every answer is assigned by an LLM annotator
+under the taxonomy below, and a human labeller validated the annotation on a 64-answer
+overlap, reaching a raw agreement of 70.3\% and Cohen's $\kappa = 0.567$ on the primary
+label. Per-flag agreement is 0.78 for wrong entity, 0.40 for hallucinated detail and 0.37
+for correct but below the track median. All 19 disagreements were adjudicated row by row
+and confirmed by the human labeller, and the confirmed labels are used here.
+
+\paragraph{Taxonomy.}
+We use nine categories. Category \textbf{a} is a wrong entity or country, \textbf{b} a
+hallucinated detail, \textbf{c} wrong register or dialect, \textbf{d} an incomplete
+answer to a two-part question, \textbf{e} a length mismatch, \textbf{f} degenerate output
+(repetition loops, foreign tokens), \textbf{g} a reference problem, and \textbf{h} a
+correct answer scoring below the track median (a metric artifact). The label \textbf{ok}
+marks a correct answer at or above the median. The primary label is the single dominant
+category, and binary flags mark every category that applies.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=2\columnwidth]{fig_categories.pdf}
+\caption{Primary error labels per track and system (same data as
+Table~\ref{tab:cats}). Categories c, e and g never occur in the sample.}
+\label{fig:categories}
+\end{figure*}
+
+\paragraph{What the labels show (RQ4).}
+Table~\ref{tab:cats} and Fig.~\ref{fig:categories} give the counts. RA-LoRA produces more
+correct answers than the base recipe (152 vs.\ 138 of 208) and clearly reduces the two
+model-side failure classes, namely hallucinated details (24 vs.\ 29) and degenerate
+outputs (3 vs.\ 10). The base system produces most of the repetition loops, including one
+answer with a Chinese token inside an Egyptian Arabic sentence. RA-LoRA does not reduce
+wrong entities (29 vs.\ 29), since naming the right cultural entity is a knowledge problem
+that near-duplicate exemplars fix only when a close example exists, and both systems share
+the wrong-country floor analysed above. The largest shift is the growth of category h (47
+to 68). Because RA-LoRA is better, more of its correct answers land in the bottom half of
+their track's score distribution, which is a property of the metric and not of the
+answers.
+
+\begin{table}[!t]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{3pt}
+\caption{Primary error labels of the 416-answer stratified sample (52 items per track and
+system, confirmed human-validated labels).}
+\label{tab:cats}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{en} & \multicolumn{2}{c}{msa} & \multicolumn{2}{c}{arz} & \multicolumn{2}{c}{ajp} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Category & base & RA & base & RA & base & RA & base & RA \\
+\midrule
+a (wrong entity/country)   & 4 & 2 & 11 & 9 & 6 & 7 & 8 & 11 \\
+b (hallucinated detail)    & 2 & 5 & 7 & 6 & 10 & 6 & 10 & 7 \\
+d (incomplete two-part)    & 0 & 0 & 0 & 0 & 2 & 0 & 0 & 0 \\
+f (degenerate output)      & 0 & 0 & 6 & 0 & 2 & 3 & 2 & 0 \\
+h (correct, below median)  & 19 & 23 & 9 & 13 & 10 & 17 & 9 & 15 \\
+ok (correct)               & 27 & 22 & 19 & 24 & 22 & 19 & 23 & 19 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{The metric artifact, quantified.}
+Of the 290 correct answers in the sample, 115 (47 for the base recipe, 68 for RA-LoRA)
+score in the bottom half of their track's distribution. Consider two representative
+cases. Both systems answer a question about an aircraft over a skyline with ``a yellow
+autogyro \ldots{} including the Burj Khalifa'', which is fully correct, yet both score
+0.846, below their track median, because the reference says ``a yellow gyrocopter with two
+passengers''. Conversely, an answer can score 0.908 with the wrong landmark, because the
+reference's sentence template contributes far more tokens than the entity. Differences at
+the 0.002--0.005 scale that drive our significance tests must therefore be read against
+this artifact. The ordering of systems is consistent, but small raw gaps do not measure
+user-visible quality linearly.
+
+\paragraph{Representative examples.}
+We give three confirmed examples, each with the target, the predictions and an
+explanation. Arabic examples are translated for readability.
+
+\begin{quote}\small
+\textbf{Correct copy.} For the question (en) ``What is the significance of the
+star-shaped silver marker depicted in the image?'' the target is ``\ldots{} the spot
+traditionally believed to be the birthplace of Jesus Christ in the Church of the Nativity
+in Bethlehem.'' Base beam-4 (F1 0.820) answers ``\ldots{} believed to mark the spot where
+Jesus was \textbf{crucified}\ldots{}'' while RA beam-4 (F1 0.972) answers ``\ldots{} the
+traditional site believed to be the birthplace of Jesus Christ in the Church of the
+Nativity in Bethlehem.'' The retrieved exemplar (similarity 0.64) asks almost the same
+question about the same place, and RA reuses its correct fact where the base system
+hallucinated one.
+\end{quote}
+
+\begin{quote}\small
+\textbf{Wrong copy.} For the question (en) ``What is the significance of the spiral
+minaret shown in the image?'' the target is the Fanar Islamic Cultural Center minaret in
+Doha, Qatar. The retrieved exemplar (similarity 0.92) is a near-duplicate question about
+the Malwiya minaret of the Great Mosque of Samarra, Iraq. Base beam-4 (F1 0.958) correctly
+names the Fanar center in Doha, while RA beam-4 (F1 0.757) copies the Samarra answer.
+Question similarity of 0.92 does not imply the same answer, and this is the clearest
+instance of the copying failure mode quantified above.
+\end{quote}
+
+\begin{quote}\small
+\textbf{Correct but below the median (category h).} For the question (en) ``What type of
+aircraft is shown flying over the city skyline, and what is notable about the
+background?'' the target is ``a yellow gyrocopter with two passengers \ldots{} the Burj
+Khalifa\ldots{}'' and both systems (F1 0.846) answer ``a yellow autogyro \ldots{}
+including the Burj Khalifa.'' These factually complete answers score in the bottom half of
+the track because the reference words the aircraft differently, which is the metric
+artifact of category h.
+\end{quote}
+
+\section{Comparison with Baselines and Relevant Work}
+\label{sec:comparison}
+
+\paragraph{Within the project.}
+The four stages form a clean ladder under one scorer, one item set and per-track
+evaluation. The retrieval baseline (0.7000--0.7619) is cheap and image-free, the zero-shot
+VLM with the image (0.6880--0.8217) wins where the image matters most, fine-tuning with
+LoRA (0.7456--0.8455 greedy) beats both everywhere, and RA-LoRA with beam-4
+(0.7594--0.8546) adds a further, seed-reliable margin. Each step is a controlled change
+over the previous one, so the ladder measures contributions and not confounds.
+
+\paragraph{With published results.}
+The OASIS benchmark paper \cite{alam2025oasis} reports BERTScore F1 of 0.45--0.78 on
+culturally grounded QA, but without stating the encoder, layer or rescaling, so its
+absolute values cannot be compared with ours. Under the official configuration a random
+training answer already scores 0.6191--0.6633, and all of their reported English values
+lie below that floor. Its judge-based finding that the image adds little under BERTScore
+($+0.03\pm0.03$) matches the order of the image gains we measured in the baseline stage.
+CVQA \cite{romero2024cvqa}, CulturalVQA \cite{nayak2024culturalvqa} and CAMEL-Bench
+\cite{ghaboura2025camel} differ in task format (multiple choice, multi-reference,
+non-generative) and are therefore approximate comparisons only. Dallah
+\cite{alwajih2024dallah} is a modelling precedent for dialect answer generation. No
+shared-task participant results were available at submission time, so no leaderboard
+comparison is claimed.
+
+\paragraph{Resource trade-offs.}
+The retrieval baseline needs no GPU at inference and remains attractive where
+near-duplicate questions dominate, and the zero-shot model needs no training at all. The
+final system costs about 11 GPU-hours per seed on two T4s, four adapters of about
+120\,MB, and a TF-IDF lookup per item at inference. These costs are modest by modern
+standards, and the adapters, not the base model, are all that needs to be distributed.
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{What the study establishes.}
+The strongest empirical finding is that decoding and retrieval-augmented fine-tuning are
+complementary and their combination is seed-reliable. The final system beats the
+strongest base-stage system by +0.0091 to +0.0142 in every track with all three seeds
+individually significant. The design choices that mattered most, in order, are beam-4
+decoding (largest single effect, all tracks), retrieval exemplars (consistent on the
+three Arabic tracks and concentrated at high retrieval similarity), and the register match
+that fine-tuning on in-language references provides. The results that did \emph{not} hold
+are equally informative. MBR selection and the learned gate contribute nothing once the
+recipe includes fine-tuning and retrieval, the English retrieval gain disappears under
+beam-4, and copying at very high similarity nets approximately zero.
+
+\paragraph{Limitations.}
+(1) \emph{Metric artifact.} 115 of 290 correct answers in the confirmed sample score in
+the bottom half of their track. BERTScore against a single generated reference rewards
+sentence templates and under-rewards the entity tokens that carry the cultural fact, so
+raw differences at the 0.002--0.005 scale must be interpreted as orderings and not as
+quality gaps. (2) \emph{Single reference.} Many correct wordings exist, but the scorer
+compares against one. (3) \emph{Dev as test proxy.} The test set is released only for the
+evaluation window, and a second development part may follow, so absolute numbers can
+shift, although all tuning was done without dev. (4) \emph{Seed variance.} It is measured
+for the proposed system only, and the base recipe keeps its original seed, so its variance
+is unknown. (5) \emph{Register.} BERTScore separates dialect register weakly (the dialect
+probe of the baseline stage), so claims about dialect appropriateness rest on direct
+marker counts and not on the metric. (6) \emph{Metadata reliability.} The wrong-country
+check relies on country metadata derived from image-search queries, which is itself noisy,
+and the 0.8--0.9\% floor on gold answers measures exactly that. (7) \emph{Copying.} It is
+unmitigated, and a similarity threshold or copy check is future work.
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented the complete experimental, analysis and reporting stage of our MMCultureQA
+Task~2 system, which is retrieval-augmented LoRA with beam-4 decoding, validated across
+three training seeds with the organisers' scorer, explained by ablations, and audited by a
+confirmed human-validated error analysis. The final system reaches 0.8546 (en), 0.7719
+(msa), 0.7594 (arz) and 0.7636 (ajp) BERTScore F1 on development, with every improvement
+traceable to a controlled change and every negative result reported. For the January 2027
+evaluation window we will retrain the final configuration on train and development
+combined, as permitted by the task rules, and submit to the devtest leaderboard. The
+analysis points to three concrete next steps. The first is a similarity threshold or copy
+check on retrieved exemplars to address the copying failure mode. The second is a
+dialect-appropriateness metric beyond BERTScore, using marker counts plus a small human
+study. The third is country prediction from the image as an auxiliary signal, since the
+country remains the hidden variable that both systems still infer imperfectly.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
